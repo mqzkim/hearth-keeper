@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Hearth Keeper</title>
+  <meta name="description" content="Defend the Eternal Hearth from the encroaching shadow. A cozy wave-defense roguelite.">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🔥</text></svg>">
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="ui-overlay">
+    <div id="title-screen" class="screen active">
+      <div class="title-glow"></div>
+      <h1>Hearth Keeper</h1>
+      <p class="subtitle">Defend the Eternal Flame</p>
+      <button id="btn-play" class="btn-main">Play</button>
+      <button id="btn-how" class="btn-secondary">How to Play</button>
+      <div class="footer-text">Touch or Click to aim &bull; Protect the Hearth</div>
+    </div>
+    <div id="tutorial-screen" class="screen">
+      <h2>How to Play</h2>
+      <div class="tutorial-content">
+        <div class="tutorial-step"><span class="key">Mouse / Touch</span> Aim your warmth beam</div>
+        <div class="tutorial-step"><span class="key">Click / Tap</span> Fire warmth beam at shadows</div>
+        <div class="tutorial-step"><span class="key">Space / Button</span> Radiance Burst (special)</div>
+        <div class="tutorial-step"><span class="key">P / Pause btn</span> Pause game</div>
+        <p class="tutorial-lore">You are the last Hearth Keeper. Each night, the Cold creeps closer. Push it back. Grow stronger. Face the Frost Sovereign.</p>
+      </div>
+      <button id="btn-back" class="btn-secondary">Back</button>
+    </div>
+    <div id="hud" class="screen">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div class="hearth-health">
+            <span class="label">Hearth</span>
+            <div class="bar-container"><div id="hearth-bar" class="bar hearth"></div></div>
+          </div>
+          <div class="wave-info" id="wave-info">Wave 1</div>
+        </div>
+        <div class="hud-right">
+          <span id="score-display">0</span>
+          <button id="btn-pause" class="btn-icon" title="Pause">⏸</button>
+          <button id="btn-mute" class="btn-icon" title="Mute">🔊</button>
+        </div>
+      </div>
+      <div class="hud-bottom">
+        <div class="special-container">
+          <div class="bar-container small"><div id="special-bar" class="bar special"></div></div>
+          <button id="btn-special" class="btn-special" disabled>Radiance</button>
+        </div>
+      </div>
+    </div>
+    <div id="upgrade-screen" class="screen">
+      <h2>Choose a Blessing</h2>
+      <div id="upgrade-choices" class="upgrade-grid"></div>
+    </div>
+    <div id="pause-screen" class="screen">
+      <h2>Paused</h2>
+      <button id="btn-resume" class="btn-main">Resume</button>
+      <button id="btn-quit" class="btn-secondary">Quit to Title</button>
+    </div>
+    <div id="gameover-screen" class="screen">
+      <h2 id="gameover-title">The Hearth Has Fallen</h2>
+      <p id="gameover-subtitle">The cold claims all...</p>
+      <div class="stats-box">
+        <div class="stat-row"><span>Waves Survived</span><span id="stat-waves">0</span></div>
+        <div class="stat-row"><span>Shadows Banished</span><span id="stat-kills">0</span></div>
+        <div class="stat-row"><span>Score</span><span id="stat-score">0</span></div>
+        <div class="stat-row"><span>Best Score</span><span id="stat-best">0</span></div>
+      </div>
+      <button id="btn-retry" class="btn-main">Try Again</button>
+      <button id="btn-title" class="btn-secondary">Title Screen</button>
+    </div>
+  </div>
+  <script src="src/game.js"></script>
+</body>
+</html>
